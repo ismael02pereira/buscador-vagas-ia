@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["src/**", "!src/generated", "tests/**", "*.ts", "*.json", "!package-lock.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "linter": { "rules": { "preset": "recommended" } }
+}

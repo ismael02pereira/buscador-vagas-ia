@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+resume.md
+*.log
+src/generated/

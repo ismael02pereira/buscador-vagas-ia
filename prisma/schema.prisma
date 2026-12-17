@@ -1,0 +1,41 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  // O build usa NodeNext, que exige a extensão final dos arquivos importados.
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum JobStatus {
+  NEW
+  INTERESTING
+  APPLIED
+  DISCARDED
+}
+
+model Job {
+  id           String    @id @default(uuid())
+  externalId   String    @unique
+  source       String
+  title        String
+  company      String?
+  location     String?
+  url          String
+  description  String
+  publishedAt  DateTime
+  keywordScore Int
+  keywords     String[]
+  // Começa igual ao keywordScore e passa a ser a nota da IA depois da análise.
+  score        Int
+  status       JobStatus @default(NEW)
+  analysis     Json?
+  draftSubject String?
+  draftBody    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status, score])
+}

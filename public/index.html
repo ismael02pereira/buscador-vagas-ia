@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de vagas com IA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Buscador de vagas</h1>
+    <button id="collect" type="button">Buscar vagas novas</button>
+  </header>
+
+  <form id="filters">
+    <label>Busca <input name="q" type="search" placeholder="Laravel, empresa..."></label>
+    <label>Status
+      <select name="status">
+        <option value="">Todos</option>
+        <option value="NEW">Nova</option>
+        <option value="INTERESTING">Interessante</option>
+        <option value="APPLIED">Candidatura feita</option>
+        <option value="DISCARDED">Descartada</option>
+      </select>
+    </label>
+    <label>Nota mínima <input name="minScore" type="number" min="0" max="100" value="0"></label>
+    <button type="submit">Filtrar</button>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <main>
+    <section>
+      <ul id="jobs" aria-label="Vagas"></ul>
+      <nav aria-label="Páginas">
+        <button id="previous" type="button">Anterior</button>
+        <button id="next" type="button">Próxima</button>
+      </nav>
+    </section>
+    <article id="details" hidden></article>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

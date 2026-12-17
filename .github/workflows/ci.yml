@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: vagas_test
+          POSTGRES_USER: vagas
+          POSTGRES_PASSWORD: vagas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vagas"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Tipos
+        run: npm run typecheck
+      - name: Padrão de código (Biome)
+        run: npm run lint
+      - name: Testes (Vitest)
+        run: npm test
+        env:
+          TEST_DATABASE_URL: postgresql://vagas:vagas@127.0.0.1:5432/vagas_test
+      - name: Build
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Subir com Docker seguindo o README
+        run: |
+          sed "s/^API_TOKEN=.*/API_TOKEN=token-usado-so-no-ci/" .env.example > .env
+          cp resume.example.md resume.md
+          docker compose up -d --build
+      - name: Conferir se a API responde
+        run: |
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors \
+            -H "Authorization: Bearer token-usado-so-no-ci" http://localhost:3000/api/jobs
+      - name: Testes dentro do contêiner
+        run: docker compose run --rm app npm test
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs app

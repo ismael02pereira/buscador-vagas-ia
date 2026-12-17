@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent); --accent: light-dark(#0b6e4f, #5fd3a8); }
+* { box-sizing: border-box; }
+body { max-width: 1200px; margin: 0 auto; padding: 16px; font: 16px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.25rem; margin: 0 0 4px; }
+h3 { font-size: 1rem; margin: 20px 0 4px; }
+form, .actions, nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0; }
+label { display: grid; gap: 4px; font-size: .875rem; }
+input, select, button { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+ul#jobs { list-style: none; margin: 0; padding: 0; }
+#jobs button { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 2px 12px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; }
+#jobs button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+#jobs strong { grid-row: span 2; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+small { opacity: .75; }
+.description, .draft { white-space: pre-wrap; overflow-wrap: anywhere; }
+.draft { border-left: 3px solid var(--accent); padding-left: 12px; }
+@media (min-width: 800px) { main { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
